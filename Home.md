@@ -8,8 +8,8 @@ It's best to disable secure boot, as it tends to interfere with things.   I had 
 ## Create a user
 Add a non-root user and grant it sudo
 ```
-useradd derek
-groupmod -Ag wheel derek
+useradd user1
+groupmod -Ag wheel user1
 ```
 
 ## Hostname
@@ -679,9 +679,9 @@ b'$2b$10$9CI5jg/8BcHYPwhFarUEFOKwSms7IlGHMucM1KlofqUXQMikYDT.e'
 
 Edit the configmap file and add additional users using the following format.  The hash is a bcrypt2 hash of the password, in this case I've used "p@55w0rD" as my (poorly selected) password hash for this example.
 ```
- - email: derek
+ - email: user1
  hash: $2b$10$9CI5jg/8BcHYPwhFarUEFOKwSms7IlGHMucM1KlofqUXQMikYDT.e
- username: derek
+ username: user1
 ```
 
 Now you apply the configmap, and rollout restart dex to let it take effect.   Dex lives in the "auth" namespace of the kubeflow distribution, so make sure to use the right namespace.
@@ -734,7 +734,7 @@ metadata:
 spec:
   owner:
     kind: User
-    name: derek   # replace with the email of the user
+    name: user1   # replace with the email of the user
 EOF
 ```
 
@@ -750,7 +750,7 @@ Now go log in as the new user and you should see the profile (namespace) availab
 ### Managing profiles manually
 You can use a combination of Role Binding and Authorization Policies to manage users and profiles manually from kubectl.   This is probably not ideal for a basic cluster like we have set up here, but is useful if you want to start linking to external auth services.
 
-The owner can add users using the "Manage Contributors" link in the dashboard, and invite them by e-mail, or you can do it from the administration by creating cluster role bindings.   The user derek has (in the dashboard) added the user@example.com to his machine-learning namespace already, but we will add a new user named "derek2" and bring it in here as well from the command line.
+The owner can add users using the "Manage Contributors" link in the dashboard, and invite them by e-mail, or you can do it from the administration by creating cluster role bindings.   The user user1 has (in the dashboard) added the user@example.com to his machine-learning namespace already, but we will add a new user named "user2" and bring it in here as well from the command line.
 
 Documentation here: https://v1-5-branch.kubeflow.org/docs/components/multi-tenancy/getting-started/
 

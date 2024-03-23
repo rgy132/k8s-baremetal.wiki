@@ -82,11 +82,11 @@ write-kubeconfig-mode: "0644"
 cluster-cidr: "172.22.0.0/16"
 service-cidr: "172.23.0.0/16"
 cluster-dns: "172.23.0.10"
-cluster-domain: "ddiz.cc"
+cluster-domain: "domain1.com"
 tls-san:
-  - "donkdizzle.com"
-  - "martinrea.tech"
-  - "ddiz.cc"
+  - "domain1.com"
+  - "domain2.com"
+  - "comain3.com"
 EOF
 ```
 
@@ -109,7 +109,7 @@ By default RKE2 doesn't install the kube config, so we have to do it here.
 ```
 mkdir ~/.kube
 sudo cp /etc/rancher/rke2/rke2.yaml ~/.kube/config
-sudo chown derek:derek ~/.kube/config
+sudo chown user1:user1 ~/.kube/config
 ```
 ### Create a blank config file
 You may want to edit this later.
@@ -381,7 +381,7 @@ helm repo add jetstack https://charts.jetstack.io
 helm repo update
  helm install cert-manager jetstack/cert-manager   --namespace cert-manager   --create-namespace
  
- helm install rancher rancher-latest/rancher   --namespace cattle-system   --set hostname=k8s.ddiz.cc   --set replicas=1   --set bootstrapPassword="SuperSecretPa55w0rd"
+ helm install rancher rancher-latest/rancher   --namespace cattle-system   --set hostname=k8s.domain1.com   --set replicas=1   --set bootstrapPassword="SuperSecretPa55w0rd"
 ```
 
 ## Patch in an external IP
@@ -532,7 +532,7 @@ If you're working on a normal x86 / AMD64 server, you have to build images that 
 ```
 podman manifest create myapp
 podman build --all-platforms --manifest localhost/myapp .
-podman image push localhost/myapp ddiz.cc/myapp
+podman image push localhost/myapp domain1.com/myapp
 ```
 
 You should now be able to use this image in any of the provided architectures and the worker node will automatically pull the appropriate one it needs.
@@ -580,11 +580,11 @@ ENTRYPOINT ["python3", "picalc.py"]
 ```
 
 ## Build & Push
-Create a manifest, do a multi architecture build and tie it to the manifest, and then push it to the image registry.   You can use whatever registry you want, but I'm using my private registry ddiz.cc, and have already logged in to it.
+Create a manifest, do a multi architecture build and tie it to the manifest, and then push it to the image registry.   You can use whatever registry you want, but I'm using my private registry domain1.com, and have already logged in to it.
 ```
 podman manifest create picalc
 podman build --manifest localhost/picalc --all-platforms .
-podman image push localhost/picalc ddiz.cc/picalc
+podman image push localhost/picalc domain1.com/picalc
 ```
 
 ## Registry Credentials in Kubernetes
@@ -606,7 +606,7 @@ spec:
   restartPolicy: OnFailure
   containers:
   - name: picalc
-    image: ddiz.cc/picalc
+    image: domain1.com/picalc
   imagePullSecrets:
   - name: regcred
 ```
@@ -642,7 +642,7 @@ spec:
   restartPolicy: OnFailure
   containers:
   - name: picalc
-    image: ddiz.cc/picalc
+    image: domain1.com/picalc
   imagePullSecrets:
   - name: regcred
 ```
